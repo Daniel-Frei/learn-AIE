@@ -20,7 +20,7 @@ const oldSource = QUESTION_SOURCES.find((s) => s.id === "cme295-lect4")!;
 const newSource = QUESTION_SOURCES.find((s) => s.id === "cme295-2026-lect2")!;
 const canonical = oldSource.questions.find((q) => q.id === oldId)!;
 const expectedCanonicalIds = [
-  [],
+  ["cme295-lect1-q63", "cme295-lect1-q33"],
   [
     "cme295-lect4-q104",
     "cme295-lect4-q105",
@@ -76,7 +76,7 @@ const expectedCanonicalIds = [
 ];
 
 describe("canonical question references", () => {
-  it("keeps all 46 intended canonical memberships in the correct new lecture", () => {
+  it("keeps all intended canonical memberships in the correct new lecture", () => {
     const sources = QUESTION_SOURCES.filter(
       (s) => s.seriesId === "stanford-cme295-2026",
     );

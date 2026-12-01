@@ -8,15 +8,21 @@ The paired slides and transcripts are stored under [the 2026 source folder](<../
 
 ### Lecture 1: Transformer foundations
 
-| Slots | Count | Main coverage                                                                                                                           | Slide pages   |
-| ----- | ----: | --------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| 01–07 |     7 | Word, character, and subword tradeoffs; vocabulary; boundary and padding tokens                                                         | 24–31         |
-| 08–15 |     8 | One-hot geometry, embedding tables, Word2vec proxy tasks and hidden representations                                                     | 33–44         |
-| 16–21 |     6 | RNN/LSTM state, gradient decay, sequence-task outputs, and attention motivation                                                         | 45–55         |
-| 22–34 |    13 | Queries/keys/values, weighted sums, softmax, shapes, scale, position sensitivity, multi-head computation                                | 57–62, 93–102 |
-| 35–50 |    16 | Encoder/decoder flow, cross-attention, position addition, residuals, normalization, masking, FFN, dropout, label smoothing, translation | 64–78, 80–115 |
+I grouped the technical transcript into topics and counted words across each explanation, the later walkthrough, and technical questions. The transcript has no timestamps, so word share estimates teaching time. The PDF builds many diagrams across several pages. Those builds inform what to test, and each worked sequence counts as one example when weighing visual emphasis.
 
-The end-to-end visual sequence is reflected in attention matrix arithmetic and source/target flow questions. Historical milestones and course logistics do not receive questions.
+| Topic                                             | Approx. spoken share | Prior questions | Current questions | Slots | PDF pages         |
+| ------------------------------------------------- | -------------------: | --------------: | ----------------: | ----- | ----------------- |
+| Tokenization and special tokens                   |                  24% |               8 |                11 | 01–11 | 24–31             |
+| One-hot vectors and Word2vec                      |                  13% |               6 |                 6 | 12–17 | 33–44, 53         |
+| RNNs and the motivation for attention             |                  10% |               6 |                 5 | 18–22 | 45–55             |
+| Self-attention and combining heads                |                  20% |              12 |                11 | 23–33 | 57–62, 76, 90–102 |
+| Positions and the encoder                         |                  17% |               8 |                 8 | 34–41 | 64–74, 80–105     |
+| Decoder, cross-attention, masking, and generation |                  12% |               7 |                 7 | 42–48 | 70–75, 106–115    |
+| Dropout and label smoothing                       |                   5% |               3 |                 2 | 49–50 | 77–78             |
+
+The priorities include both teaching time and worked examples. Tokenization covers the spoken exploration of frequent-pair merges, vocabulary and sequence length, and language mix. Attention gets a little more weight than its spoken share because the instructors work through the formula and its matrix diagrams twice. The decoder also gets a little more weight for the worked translation and the questions on masking and softmax axes.
+
+The weighting pass reviewed all 50 items, wrote eight replacements, and adjusted one label after comparing the work required. It retained 17 easy orientation items, including basic vocabulary and component roles. The harder questions require following several steps in the examples, such as recounting adjacent pairs after a merge, comparing Word2vec losses, combining heads, and deciding what changes when the decoder advances. All quiz items supply their own givens for shuffled practice.
 
 ### Lecture 2: Architecture, scaling, and decoding
 
@@ -60,56 +66,18 @@ The two-response baseline example, clipped-surrogate graphs, GRPO/PPO flow diagr
 
 ## Canonical reuse and identity
 
-All nine legacy banks were searched by topic. The 46 initially unchanged copies now use explicit ID-based references to their original question objects: 0 / 28 / 13 / 5 in 2026 Lectures 1 / 2 / 3 / 4. The source array defines lecture membership; it does not clone content or override the original chapter. The remaining 154 items have edition-specific IDs.
+The current banks contain 48 canonical references, distributed 2 / 28 / 13 / 5 across Lectures 1 through 4. The 152 edition-specific items carry their own stable IDs. Lecture 1 references the original label-smoothing and decoder cross-attention questions, so their existing ratings and report histories follow them into either edition.
 
-There is one definition per shared ID. Minor improvements to 14 canonical questions apply in both editions without changing the tested construct or correct-answer semantics. Substantial rewrites receive fresh IDs. References fail when an ID is missing or ambiguous; conflicting definitions for the same ID also fail. Mixed-source and topic pools deduplicate shared IDs.
+There is one definition per shared ID. The source array defines lecture membership, and mixed pools deduplicate shared IDs. Tooltips and new report snapshots use the applied lecture selection. IDs retired during editorial revisions are reserved, with any stored history still attached to its original ID.
 
-Existing ratings, attempts, and report counts use the original ID automatically. Source tooltips and new report snapshots use the applied lecture selection. No database migration or statistical merge is performed. Retired draft IDs are never reassigned, and any history already stored under those IDs is left untouched.
-
-## Second quality review
-
-The follow-up reviewed all 200 questions with answer flags hidden, checked the key against each prompt's selection criterion, and reconsidered distractor plausibility, diagnosticity, source scope, independence, explanations, and difficulty. It then rechecked revised options against those criteria. The deterministic guessability check is a separate smoke test.
-
-This pass revised 91 items: 52 substantial replacements with fresh IDs and 39 minor edits with preserved identity (including 14 canonical items). It retained 109 items without content changes. Fifty-three intentionally easy orientation items remain for vocabulary and prerequisite confidence; the other questions emphasize applications, mechanisms, calculations, or comparisons. The detailed [review ledger](cme295-2026-question-review.md) records every slot, final identity, and disposition.
+## Current balance
 
 | Lecture | Easy | Medium | Hard | 1 correct | 2 correct | 3 correct | 4 correct |
 | ------- | ---: | -----: | ---: | --------: | --------: | --------: | --------: |
-| 1       |   20 |     19 |   11 |        13 |        12 |        12 |        13 |
-| 2       |   14 |     23 |   13 |        11 |        14 |        12 |        13 |
-| 3       |   20 |     16 |   14 |        12 |        12 |        13 |        13 |
-| 4       |   12 |     14 |   24 |        14 |        11 |        12 |        13 |
-| Total   |   66 |     72 |   62 |        50 |        49 |        49 |        52 |
-
-Lecture 4 deliberately contains more hard questions because policy-gradient, clipping, normalization, and divergence calculations are central. Difficulty labels describe the reasoning needed rather than matching an exact quota. The answer-count buckets remain approximately balanced in every lecture.
-
-Coverage tables use authored **slots**, not ID suffixes: IDs are persistent identities and are no longer sequential display numbers. Introductory material is retained selectively; illustrative numerical examples add application practice without asserting that their invented values are empirical results from the slides.
-
-Regression tests cover 50 unique memberships per source, the 46 shared objects, unique mixed pools, stable/new IDs, source-aware metadata, existing-rating lookup and update, representative mathematical keys, standalone text, explanation quality, and answer-count balance. Browser regression tests verify the old-ID rating filter and report snapshot from both editions.
-
-## Canonical reuse and identity
-
-All nine legacy banks were searched by topic. The 46 initially unchanged copies now use explicit ID-based references to their original question objects: 0 / 28 / 13 / 5 in 2026 Lectures 1 / 2 / 3 / 4. The source array defines lecture membership; it does not clone content or override the original chapter. The remaining 154 items have edition-specific IDs.
-
-There is one definition per shared ID. Minor improvements to 14 canonical questions apply in both editions without changing the tested construct or correct-answer semantics. Substantial rewrites receive fresh IDs. References fail when an ID is missing or ambiguous; conflicting definitions for the same ID also fail. Mixed-source and topic pools deduplicate shared IDs.
-
-Existing ratings, attempts, and report counts use the original ID automatically. Source tooltips and new report snapshots use the applied lecture selection. No database migration or statistical merge is performed. Retired draft IDs are never reassigned, and any history already stored under those IDs is left untouched.
-
-## Second quality review
-
-The follow-up reviewed all 200 questions with answer flags hidden, checked the key against each prompt's selection criterion, and reconsidered distractor plausibility, diagnosticity, source scope, independence, explanations, and difficulty. It then rechecked revised options against those criteria. The deterministic guessability check is a separate smoke test.
-
-This pass revised 91 items: 53 substantial replacements with fresh IDs and 38 minor edits with preserved identity (including 14 canonical items). It retained 109 items without content changes. Fifty-three intentionally easy orientation items remain for vocabulary and prerequisite confidence; the other questions emphasize applications, mechanisms, calculations, or comparisons. The detailed [review ledger](cme295-2026-question-review.md) records every slot, final identity, and disposition.
-
-| Lecture | Easy | Medium | Hard | 1 correct | 2 correct | 3 correct | 4 correct |
-| ------- | ---: | -----: | ---: | --------: | --------: | --------: | --------: |
-| 1       |   20 |     19 |   11 |        13 |        12 |        12 |        13 |
+| 1       |   17 |     23 |   10 |        12 |        13 |        15 |        10 |
 | 2       |   14 |     23 |   13 |        11 |        14 |        12 |        13 |
 | 3       |   20 |     17 |   13 |        12 |        12 |        13 |        13 |
 | 4       |   12 |     14 |   24 |        14 |        11 |        12 |        13 |
-| Total   |   66 |     73 |   61 |        50 |        49 |        49 |        52 |
+| Total   |   63 |     77 |   60 |        49 |        50 |        52 |        49 |
 
-Lecture 4 deliberately contains more hard questions because policy-gradient, clipping, normalization, and divergence calculations are central. Difficulty labels describe the reasoning needed rather than matching an exact quota. The answer-count buckets remain approximately balanced in every lecture.
-
-Coverage tables use authored **slots**, not ID suffixes: IDs are persistent identities and are no longer sequential display numbers. Introductory material is retained selectively; illustrative numerical examples add application practice without asserting that their invented values are empirical results from the slides.
-
-Regression tests cover 50 unique memberships per source, the 46 shared objects, unique mixed pools, stable/new IDs, source-aware metadata, existing-rating lookup and update, representative mathematical keys, standalone text, explanation quality, and answer-count balance. Browser regression tests verify the old-ID rating filter and report snapshot from both editions.
+Slots refer to the authored order. The earlier edition-wide review and its identity ledger are preserved in [the October review](cme295-2026-question-review.md).

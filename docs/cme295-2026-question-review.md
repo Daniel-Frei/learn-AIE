@@ -1,5 +1,7 @@
 # CME295 2026 follow-up question review
 
+This ledger records the October 2026 review. The revised Lecture 1 allocation and current counts appear in [the coverage note](cme295-2026-question-coverage.md).
+
 Reviewed all 200 questions against the author-questions quality gate. This pass substantially replaced 53 questions, made 38 minor corrections, and retained 109 without content changes. No correct-answer flags on retained items were changed. Minor edits preserve the tested construct and scoring semantics; substantive replacements have fresh hardcoded IDs.
 
 The main repairs replace broad recognition with specific applications: tokenizer reconstruction and vocabulary/sequence costs; attention permutation, masking, and dropout arithmetic; data-mixture and context-retrieval comparisons; student-prefix teacher targets; policy-gradient baselines, importance weights, and length normalization; and reverse-KL support, mode, and gradient calculations. False options target nearby errors rather than unrelated concepts.

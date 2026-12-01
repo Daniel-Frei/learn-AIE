@@ -2,7 +2,7 @@
 
 ## Question source identities
 
-The bundled registry in lib/quiz.ts defines source and series IDs used by quiz filters, ratings, and report snapshots. Stanford CME295 2026 uses series ID stanford-cme295-2026 and source IDs cme295-2026-lect1 through cme295-2026-lect4, with 50 question memberships per source. Of its 200 distinct items, 46 reference canonical legacy questions with their original cme295-lectN IDs; the other 154 use explicit cme295-2026-lectN-qNN identities. Substantially rewritten items receive fresh IDs. Backend consumers must treat question IDs as opaque keys and source membership as many-to-many. No endpoint payload shape changes.
+The bundled registry in lib/quiz.ts defines source and series IDs used by quiz filters, ratings, and report snapshots. Stanford CME295 2026 uses series ID stanford-cme295-2026 and source IDs cme295-2026-lect1 through cme295-2026-lect4, with 50 question memberships per source. Its question IDs can be canonical legacy cme295-lectN IDs or explicit cme295-2026-lectN-qNN identities. Substantially rewritten items receive fresh IDs. Backend consumers must treat question IDs as opaque keys and source membership as many-to-many.
 
 Ratings, answer attempts, and report counts remain keyed by canonical questionId, so selecting a reused question in either edition reads and updates the same existing Glicko record. No database migration or statistical merge is required. Retired IDs from the original 2026 draft are absent from the active bank; any stored history for those IDs remains untouched and is not combined with another item's history.
 

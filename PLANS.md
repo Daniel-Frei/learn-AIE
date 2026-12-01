@@ -93,3 +93,25 @@ Reviewed all 200 questions again and revised 91: 53 substantial replacements wit
 Converted exactly 46 memberships to explicit references to the original objects and IDs (0/28/13/5 by new lecture). Fourteen canonical items received minor corrections shared by both editions; their correct-answer semantics and IDs remain intact. Added unique mixed pools, conflicting-definition detection, selection-aware metadata on web/mobile, and tests for existing Glicko history and report snapshots. No database migration or rating-history merge was performed.
 
 Verification passed: the full make check gate (299 unit tests passed, 1 opt-in test skipped, web/mobile lint and typechecks, 8 browser smoke tests), two dedicated canonical-source browser cases, targeted guessability across all nine changed source IDs, and 552 strict KaTeX renders. Early test failures were incorrect expectations for the existing correct counter increment and legacy tooltip wording; both expectations were corrected and the exact flows passed. The final hidden-answer pass also corrected a baseline distractor ambiguity and replaced an unrealistic token/byte example. The three unrelated pre-existing files retained their saved hashes. No commits or pushes were made.
+
+## CME295 2026 Lecture 1 source and clarity review
+
+Keep 50 standalone questions and align their scope and emphasis with the Lecture 1 slides and transcript. Limit content changes to Lecture 1 and reuse suitable legacy items with their original IDs.
+
+- [x] Verify tracked source files and reread the transcript and rendered teaching diagrams.
+- [x] Map all questions to the lecture, clarify wording, and replace weak or tangential items.
+- [x] Update coverage and affected verification. Run focused tests, guessability checks, and the full gate.
+
+Files: Lecture 1 bank, affected bank and reference tests, coverage and preference docs. Verify with the lecture-specific guessability run, focused tests, and make check.
+
+Reviewed 50 questions, wrote 25 replacements, clarified 22, reused two legacy IDs, and retained one as written. Verified the supplied source files against the tracked copies. The focused tests, guessability checks, and 50 strict KaTeX renders passed. The full gate passed with 300 unit tests and eight browser smoke tests. One existing unit test was skipped.
+
+## CME295 2026 Lecture 1 weighting and difficulty
+
+Keep 50 items and use the technical transcript plus distinct slide examples to weight coverage. Add harder applications of taught mechanisms. Scope this follow-up to Lecture 1.
+
+- [x] Compare existing counts with transcript word shares and worked slide sequences.
+- [x] Reallocate questions and revise the mix of recall and application using stable IDs.
+- [x] Update the coverage note and affected tests. Run focused checks, guessability, math rendering, and make check.
+
+The 50-item bank now has 17 easy, 23 medium, and 10 hard questions. Tokenization went from eight questions to eleven, with three slots reassigned from shorter or overlapping topics. Eight replacements use fresh IDs, and 42 questions retain their IDs, including a position-embedding question relabeled medium. Focused tests, guessability, KaTeX rendering, and the full gate passed.

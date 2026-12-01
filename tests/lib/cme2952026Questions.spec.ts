@@ -47,7 +47,7 @@ describe("CME295 2026 question banks", () => {
     }
   });
 
-  it("references 46 canonical identities and defines 154 edition-specific items", () => {
+  it("references 48 canonical identities and defines 152 edition-specific items", () => {
     const legacy = QUESTION_SOURCES.filter(
       (source) => source.seriesId !== "stanford-cme295-2026",
     ).flatMap((source) => source.questions);
@@ -55,7 +55,7 @@ describe("CME295 2026 question banks", () => {
     const questions = sources.flatMap((source) => source.questions);
     expect(new Set(questions.map((q) => q.id)).size).toBe(200);
     const shared = questions.filter((q) => legacyIds.has(q.id));
-    expect(shared).toHaveLength(46);
+    expect(shared).toHaveLength(48);
     for (const q of shared) {
       expect(legacy.find((old) => old.id === q.id)).toBe(q);
     }
@@ -63,7 +63,7 @@ describe("CME295 2026 question banks", () => {
       sources.map(
         (source) => source.questions.filter((q) => legacyIds.has(q.id)).length,
       ),
-    ).toEqual([0, 28, 13, 5]);
+    ).toEqual([2, 28, 13, 5]);
     expect(getSourceIdsForSeries("stanford-cme295")).toHaveLength(9);
     const folder = path.join(
       process.cwd(),
@@ -79,7 +79,7 @@ describe("CME295 2026 question banks", () => {
             .matchAll(/"?id"?:\s*"(cme295-2026-lect[1-4]-q\d+)"/g),
         ].map((match) => match[1]),
       );
-    expect(authoredIds).toHaveLength(154);
+    expect(authoredIds).toHaveLength(152);
     expect(authoredIds.sort()).toEqual(
       questions
         .filter((q) => !legacyIds.has(q.id))
@@ -111,14 +111,38 @@ describe("CME295 2026 question banks", () => {
       expect(Math.abs(count - 12.5)).toBeLessThanOrEqual(5);
   });
 
-  it("preserves the worked attention and causal-prefix distinctions", () => {
-    expect(selectedTexts(1, 24)).toEqual(["\\((0.5,3)\\)"]);
-    expect(selectedTexts(1, 42)).toEqual(["[BOS], y1, and y2."]);
-    expect(selectedTexts(1, 47)).toContain(
-      "The observed token has target probability 0.85.",
+  function lectureOneAnswers(id: string) {
+    const questions = sources[0].questions;
+    const item = questions.find((q) => q.id === "cme295-2026-lect1-" + id);
+    if (!item) throw new Error("Missing Lecture 1 question " + id);
+    return item.options.filter((o) => o.isCorrect).map((o) => o.text);
+  }
+
+  it("checks iterative BPE counts and Word2vec loss", () => {
+    expect(lectureOneAnswers("q093")).toEqual(
+      expect.arrayContaining([
+        "The first merge is a + n, with five occurrences.",
+        "The second merge is a + t, with four occurrences.",
+        "After two merges, “ant” is represented by the tokens “an” and “t”.",
+      ]),
     );
-    expect(selectedTexts(1, 49)).toEqual([
-      "Changing y4 while keeping the source, y1, and y2 fixed changes the distribution for y3.",
+    expect(lectureOneAnswers("q093")).toHaveLength(3);
+    expect(lectureOneAnswers("q097")).toContain(
+      "The two losses add to \\(-\\ln(0.08)\\).",
+    );
+  });
+
+  it("checks the worked attention, head projection, and French causal prefix", () => {
+    expect(lectureOneAnswers("q24")).toEqual(["\\((0.5,3)\\)"]);
+    expect(lectureOneAnswers("q098")).toEqual(["(6, 0)"]);
+    expect(lectureOneAnswers("q087")).toEqual(["[BOS], Un, ours"]);
+    expect(lectureOneAnswers("q088")).toHaveLength(3);
+    expect(lectureOneAnswers("q088")).toContain(
+      "The keys at [BOS] and “Un” each get weight 0.5.",
+    );
+    expect(lectureOneAnswers("q085")).toEqual([
+      "The final softmax assigns one probability to each of the 10,000 possible next tokens.",
+      "The cross-attention weights sum to 1 over eight English source positions.",
     ]);
   });
 
@@ -175,22 +199,7 @@ describe("CME295 2026 question banks", () => {
     );
   });
 
-  it("checks the revised mask-normalization and data-mixture computations", () => {
-    const maskedWeights = [1, 2, 0].map((value) => value / 3);
-    const output = maskedWeights.reduce(
-      (sum, weight, i) => sum + weight * [1, 3, 100][i],
-      0,
-    );
-    expect(output).toBeCloseTo(7 / 3);
-    expect(selectedTexts(1, 43)).toHaveLength(3);
-    expect(selectedTexts(1, 43)).toContain(
-      "The correctly masked weighted value is \\(7/3\\).",
-    );
-    expect(
-      question(1, 43).options.find((o) =>
-        /Zeroing the future weight after/.test(o.text),
-      )?.isCorrect,
-    ).toBe(false);
+  it("checks the data-mixture computation", () => {
     const humanWeight = (0.18 - 0.1) / (0.2 - 0.1);
     expect(humanWeight).toBeCloseTo(0.8);
     expect(selectedTexts(3, 47)).toContain(
